@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gov-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGov",
+  "ontologySha256": "6298df7846b7a9a8872daaf209e069f77db7616a13f41473def6e4ede472502a",
+  "ontologyMetadataSha256": "88d6e1f239518b3ecfbf354c2e0cfdd883988397a452e2fca72e036f67084200",
+  "sdkTreeSha256": "263bc0792cd2f0eb5788af3975c13ec1cf652ae0c5fdebca7fdeb6ec2b8393b0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e583b24a89b35ea343c320df4c90af8b5ea6a83299e032be0c63680ee95d717d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "08eb4185f23d6edd07e4c9b6c38632966a3a68df0d81ef2a9cd01723a5388078"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "55e798f8973a5ec08eec97830edeebd9ae0bb45804188913d2fd58029e6110eb"
+    },
+    {
+      "path": "sdk/ontology/actions/assignKoumuinToKikan.ts",
+      "sha256": "5720b60a712529148a4c881c1315562ed60ae4135ff5c4cae4c65ee88677a05a"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateJichitai.ts",
+      "sha256": "44d350647c8eb42fbbdc1da8caafed2099632d8e31815c66236c8e22a10df8c4"
+    },
+    {
+      "path": "sdk/ontology/actions/recordKoumuRegistryEntry.ts",
+      "sha256": "83a2650ce0a249bff05ef1b70e968ee9b7c331a417652877401120481d8ed643"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKikan.ts",
+      "sha256": "5ef747a92dfb328fe302ea40aa0148414c513280e800eae13879d9a9d3b1846f"
+    },
+    {
+      "path": "sdk/ontology/actions/updateKoumuServiceCoverage.ts",
+      "sha256": "6e38050974627c05a356e9a15c1799a52003f297dce96ba6017042caec121b9a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b54478d9ec3f266dcc30d4854eb927d858f5f8fb098f4224a77fad0637ca300d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fe8c0a42ac650e32d87a876c13fbd0f049e18fd146cad1de2aa57b12ff1e45a3"
+    },
+    {
+      "path": "sdk/ontology/objects/Jichitai.ts",
+      "sha256": "e8b0b836e0b82958ef1eb5128c70aa3888a42a7b26320d48b5566cb5bdbe5037"
+    },
+    {
+      "path": "sdk/ontology/objects/Kikan.ts",
+      "sha256": "233f670d8c469d631dfc55f5e53802df896f7ad5b71b6621c119843680e85ca8"
+    },
+    {
+      "path": "sdk/ontology/objects/KoumuCoverage.ts",
+      "sha256": "be5338a4c64045b571863fd87806a38474a23beffa091842993374f5dcd3a9bc"
+    },
+    {
+      "path": "sdk/ontology/objects/KoumuRegistryEntry.ts",
+      "sha256": "4e0b6c8c72540e7fdb8af8dfd09a7b74b64f4b7e4323455788e718cf605ab0b8"
+    },
+    {
+      "path": "sdk/ontology/objects/KoumuService.ts",
+      "sha256": "5e104a4cbde801521b068465e3ece8fb064145006d7bb0d21dc327ee24706080"
+    },
+    {
+      "path": "sdk/ontology/objects/Koumuin.ts",
+      "sha256": "91074e296afd43e58c2f2569d9cfbf79e283315042d494040823e60e149be9a6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

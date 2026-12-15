@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-gov
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.govpublicregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-gov")
+  (:iri-base "https://itonami.cloud/ns/gov-public-registry#")
+
+  (class :gov-public-registry/Kikan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov-public-registry/DomainGovernedArtifact])
+    (:primary-key :gov-public-registry/entityId)
+    (:required [:gov-public-registry/entityId :gov-public-registry/kikanName :gov-public-registry/kikanNameRomaji :gov-public-registry/isicCode :gov-public-registry/registeredAt :gov-public-registry/isActive])
+    (:invariant "Every Kikan record must carry a valid ISIC Rev.5 code and a non-empty kikanNameRomaji.")
+    (:meaning "S-form specification for agency entities"))
+
+  (class :gov-public-registry/Koumuin
+    (:extends [:kotoba/Resource])
+    (:implements [:gov-public-registry/DomainGovernedArtifact])
+    (:primary-key :gov-public-registry/entityId)
+    (:required [:gov-public-registry/entityId :gov-public-registry/shokumu :gov-public-registry/shokumuRomaji :gov-public-registry/ninmuKikanId :gov-public-registry/ninmuStartAt :gov-public-registry/ninmuEndAt])
+    (:invariant "ninmuStartAt must precede ninmuEndAt when both are present; ninmuEndAt must be null for active officials.")
+    (:meaning "S-form specification for official entities"))
+
+  (class :gov-public-registry/Jichitai
+    (:extends [:kotoba/Resource])
+    (:implements [:gov-public-registry/DomainGovernedArtifact])
+    (:primary-key :gov-public-registry/entityId)
+    (:required [:gov-public-registry/entityId :gov-public-registry/jichitaiName :gov-public-registry/jichitaiNameRomaji :gov-public-registry/jyuukouKoukokuCode :gov-public-registry/jyuukouKoukokuCodePrefecture :gov-public-registry/populationEstimate :gov-public-registry/registeredAt])
+    (:invariant "jyuukouKoukokuCode must be a 5-digit string and jyuukouKoukokuCodePrefecture must be a 2-digit prefix of it.")
+    (:meaning "S-form specification for municipality entities"))
+
+  (class :gov-public-registry/KoumuService
+    (:extends [:kotoba/Resource])
+    (:implements [:gov-public-registry/DomainGovernedArtifact])
+    (:primary-key :gov-public-registry/entityId)
+    (:required [:gov-public-registry/entityId :gov-public-registry/serviceCode :gov-public-registry/serviceDescription :gov-public-registry/serviceCategory :gov-public-registry/processingDaysEstimate :gov-public-registry/isOnlineAvailable])
+    (:invariant "processingDaysEstimate must be a positive integer; serviceCategory must match one of the registered enum values.")
+    (:meaning "S-form specification for public service entities"))
+
+  (class :gov-public-registry/KoumuCoverage
+    (:extends [:kotoba/Resource])
+    (:implements [:gov-public-registry/DomainGovernedArtifact])
+    (:primary-key :gov-public-registry/entityId)
+    (:required [:gov-public-registry/entityId :gov-public-registry/coverageStatus :gov-public-registry/coverageStartAt :gov-public-registry/coverageEndAt :gov-public-registry/coverageNotes])
+    (:invariant "coverageStatus must be one of {active, suspended, deprecated}; coverageStartAt must not be null.")
+    (:meaning "S-form specification for coverage mapping entities"))
+
+  (class :gov-public-registry/KoumuRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov-public-registry/DomainGovernedArtifact])
+    (:primary-key :gov-public-registry/entityId)
+    (:required [:gov-public-registry/entityId :gov-public-registry/entryType :gov-public-registry/entryTimestamp :gov-public-registry/entryActorId :gov-public-registry/entryPayloadHash])
+    (:invariant "entryTimestamp must be monotonically non-decreasing within a Kikan's entry sequence; entryPayloadHash must be a SHA-256 hex string.")
+    (:meaning "S-form specification for audit trail entities"))
+
+  (relation :gov-public-registry/kikanHasKoumuin
+    (:from :gov-public-registry/Kikan)
+    (:to :gov-public-registry/Koumuin)
+    (:foreign-key :gov-public-registry/entityId))
+
+  (relation :gov-public-registry/kikanProvidesKoumuService
+    (:from :gov-public-registry/Kikan)
+    (:to :gov-public-registry/KoumuService)
+    (:foreign-key :gov-public-registry/entityId))
+
+  (relation :gov-public-registry/jichitaiProvidesKoumuService
+    (:from :gov-public-registry/Jichitai)
+    (:to :gov-public-registry/KoumuService)
+    (:foreign-key :gov-public-registry/entityId))
+
+  (relation :gov-public-registry/koumuServiceHasCoverage
+    (:from :gov-public-registry/KoumuService)
+    (:to :gov-public-registry/KoumuCoverage)
+    (:foreign-key :gov-public-registry/entityId))
+
+  (relation :gov-public-registry/koumuRegistryEntryReferencesKikan
+    (:from :gov-public-registry/KoumuRegistryEntry)
+    (:to :gov-public-registry/Kikan)
+    (:foreign-key :gov-public-registry/entityId))
+
+  (action :gov-public-registry/register-kikan
+    (:target :gov-public-registry/Kikan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new government agency in the public reference layer."))
+
+  (action :gov-public-registry/assign-koumuin-to-kikan
+    (:target :gov-public-registry/Koumuin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Link a public official to their governing agency."))
+
+  (action :gov-public-registry/update-koumu-service-coverage
+    (:target :gov-public-registry/KoumuCoverage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the coverage status or scope of a public service."))
+
+  (action :gov-public-registry/deactivate-jichitai
+    (:target :gov-public-registry/Jichitai)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a municipality record as inactive in the registry."))
+
+  (action :gov-public-registry/record-koumu-registry-entry
+    (:target :gov-public-registry/KoumuRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry for a registry change."))
+
+)
