@@ -11,26 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateKoumuServiceCoverage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coverageEndAt: {
-      displayName: 'CoverageEndAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    coverageNotes: {
-      displayName: 'CoverageNotes';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    coverageStartAt: {
-      displayName: 'CoverageStartAt';
+    coverageRate: {
+      displayName: 'CoverageRate';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
-    coverageStatus: {
-      displayName: 'CoverageStatus';
+    coverageScope: {
+      displayName: 'CoverageScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,6 +59,30 @@ export namespace updateKoumuServiceCoverage {
       nullable: false;
       type: 'string';
     };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastUpdated: {
+      displayName: 'LastUpdated';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,16 +98,14 @@ export namespace updateKoumuServiceCoverage {
   };
 
   /**
-   * Update the coverage status or scope of a public service.
+   * Updates the coverage rate and verification status for an administrative service's geographic reach across municipalities.
    */
   export interface Params {
-    readonly coverageEndAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coverageNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly coverageRate: ActionParam.PrimitiveType<'double'>;
 
-    readonly coverageStartAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly coverageStatus: ActionParam.PrimitiveType<'string'>;
+    readonly coverageScope: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,6 +117,14 @@ export namespace updateKoumuServiceCoverage {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastUpdated: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +133,7 @@ export namespace updateKoumuServiceCoverage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the coverage status or scope of a public service.
+     * Updates the coverage rate and verification status for an administrative service's geographic reach across municipalities.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateKoumuServiceCoverage.Params,
@@ -124,28 +148,31 @@ export namespace updateKoumuServiceCoverage {
 }
 
 /**
- * Update the coverage status or scope of a public service.
+ * Updates the coverage rate and verification status for an administrative service's geographic reach across municipalities.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} coverageEndAt
- * @param {ActionParam.PrimitiveType<"string">} [coverageNotes]
- * @param {ActionParam.PrimitiveType<"timestamp">} coverageStartAt
- * @param {ActionParam.PrimitiveType<"string">} coverageStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} coverageRate
+ * @param {ActionParam.PrimitiveType<"string">} coverageScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastUpdated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateKoumuServiceCoverage extends ActionDefinition<updateKoumuServiceCoverage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateKoumuServiceCoverage';
-    description: 'Update the coverage status or scope of a public service.';
+    description: "Updates the coverage rate and verification status for an administrative service's geographic reach across municipalities.";
     displayName: 'Update Service Coverage';
     modifiedEntities: {
       KoumuCoverage: {

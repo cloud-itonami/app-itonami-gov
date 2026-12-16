@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateJichitai {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,32 @@ export namespace deactivateJichitai {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    jichitaiLevel: {
+      displayName: 'JichitaiLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     jichitaiName: {
       displayName: 'JichitaiName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    jichitaiNameRomaji: {
-      displayName: 'JichitaiNameRomaji';
+    jichitaiRomaji: {
+      displayName: 'JichitaiRomaji';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    jyuukouKoukokuCode: {
-      displayName: 'JyuukouKoukokuCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    jyuukouKoukokuCodePrefecture: {
-      displayName: 'JyuukouKoukokuCodePrefecture';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,11 +83,11 @@ export namespace deactivateJichitai {
       nullable: true;
       type: 'integer';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace deactivateJichitai {
   };
 
   /**
-   * Mark a municipality record as inactive in the registry.
+   * Marks a municipality as inactive in the public registry, setting isActive to false and recording the deactivation event.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace deactivateJichitai {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly jichitaiLevel: ActionParam.PrimitiveType<'string'>;
+
     readonly jichitaiName: ActionParam.PrimitiveType<'string'>;
 
-    readonly jichitaiNameRomaji: ActionParam.PrimitiveType<'string'>;
+    readonly jichitaiRomaji: ActionParam.PrimitiveType<'string'>;
 
-    readonly jyuukouKoukokuCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly jyuukouKoukokuCodePrefecture?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly populationEstimate?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace deactivateJichitai {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a municipality record as inactive in the registry.
+     * Marks a municipality as inactive in the public registry, setting isActive to false and recording the deactivation event.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateJichitai.Params,
@@ -140,30 +156,32 @@ export namespace deactivateJichitai {
 }
 
 /**
- * Mark a municipality record as inactive in the registry.
+ * Marks a municipality as inactive in the public registry, setting isActive to false and recording the deactivation event.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} jichitaiLevel
  * @param {ActionParam.PrimitiveType<"string">} jichitaiName
- * @param {ActionParam.PrimitiveType<"string">} jichitaiNameRomaji
- * @param {ActionParam.PrimitiveType<"string">} jyuukouKoukokuCode
- * @param {ActionParam.PrimitiveType<"string">} [jyuukouKoukokuCodePrefecture]
+ * @param {ActionParam.PrimitiveType<"string">} jichitaiRomaji
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} [populationEstimate]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateJichitai extends ActionDefinition<deactivateJichitai.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateJichitai';
-    description: 'Mark a municipality record as inactive in the registry.';
+    description: 'Marks a municipality as inactive in the public registry, setting isActive to false and recording the deactivation event.';
     displayName: 'Deactivate Municipality';
     modifiedEntities: {
       Jichitai: {

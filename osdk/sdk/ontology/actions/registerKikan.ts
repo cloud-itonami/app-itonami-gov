@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKikan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,8 +53,8 @@ export namespace registerKikan {
       nullable: true;
       type: 'boolean';
     };
-    isicCode: {
-      displayName: 'IsicCode';
+    kikanCategory: {
+      displayName: 'KikanCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +65,29 @@ export namespace registerKikan {
       nullable: false;
       type: 'string';
     };
-    kikanNameRomaji: {
-      displayName: 'KikanNameRomaji';
+    kikanRomaji: {
+      displayName: 'KikanRomaji';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationDate: {
+      displayName: 'RegistrationDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace registerKikan {
   };
 
   /**
-   * Register a new government agency in the public reference layer.
+   * Registers a new government agency in the public administrative ledger, creating a Kikan object with initial properties and a corresponding KoumuRegistryEntry.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +121,17 @@ export namespace registerKikan {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly kikanCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly kikanName: ActionParam.PrimitiveType<'string'>;
 
-    readonly kikanNameRomaji: ActionParam.PrimitiveType<'string'>;
+    readonly kikanRomaji: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerKikan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new government agency in the public reference layer.
+     * Registers a new government agency in the public administrative ledger, creating a Kikan object with initial properties and a corresponding KoumuRegistryEntry.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKikan.Params,
@@ -132,29 +156,32 @@ export namespace registerKikan {
 }
 
 /**
- * Register a new government agency in the public reference layer.
+ * Registers a new government agency in the public administrative ledger, creating a Kikan object with initial properties and a corresponding KoumuRegistryEntry.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} isicCode
+ * @param {ActionParam.PrimitiveType<"string">} kikanCategory
  * @param {ActionParam.PrimitiveType<"string">} kikanName
- * @param {ActionParam.PrimitiveType<"string">} kikanNameRomaji
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} kikanRomaji
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerKikan extends ActionDefinition<registerKikan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKikan';
-    description: 'Register a new government agency in the public reference layer.';
+    description: 'Registers a new government agency in the public administrative ledger, creating a Kikan object with initial properties and a corresponding KoumuRegistryEntry.';
     displayName: 'Register Agency';
     modifiedEntities: {
       Kikan: {

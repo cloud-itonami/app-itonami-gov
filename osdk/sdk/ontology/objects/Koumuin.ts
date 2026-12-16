@@ -17,24 +17,38 @@ import type {
 
 export namespace Koumuin {
   export type PropertyKeys =
+    | 'appointmentDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ninmuEndAt'
-    | 'ninmuKikanId'
-    | 'ninmuStartAt'
-    | 'shokumu'
-    | 'shokumuRomaji'
+    | 'isServing'
+    | 'koumuinName'
+    | 'koumuinRole'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agency: $SingleLinkAccessor<Kikan>;
+    readonly parentAgency: $SingleLinkAccessor<Kikan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppointmentDate'
+     */
+    readonly appointmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace Koumuin {
     /**
      *   property status: active
      *
-     *   display name: 'NinmuEndAt'
+     *   display name: 'IsServing'
      */
-    readonly ninmuEndAt: $PropType['timestamp'] | undefined;
+    readonly isServing: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NinmuKikanId'
+     *   display name: 'KoumuinName'
      */
-    readonly ninmuKikanId: $PropType['string'] | undefined;
+    readonly koumuinName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NinmuStartAt'
+     *   display name: 'KoumuinRole'
      */
-    readonly ninmuStartAt: $PropType['timestamp'] | undefined;
+    readonly koumuinRole: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Shokumu'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shokumu: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShokumuRomaji'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shokumuRomaji: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface Koumuin extends $ObjectTypeDefinition {
     strictProps: Koumuin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Koumuin';
-    description: 'A public official or civil servant associated with a government agency.';
-    displayName: 'Official';
+    description: 'A public official (koumuin) assigned to a government agency, representing the organizational fact of personnel assignment.';
+    displayName: '公務員';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface Koumuin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agency: $ObjectMetadata.Link<Kikan, false>;
+      parentAgency: $ObjectMetadata.Link<Kikan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppointmentDate'
+       */
+      appointmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface Koumuin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NinmuEndAt'
+       *   display name: 'IsServing'
        */
-      ninmuEndAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isServing: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NinmuKikanId'
+       *   display name: 'KoumuinName'
        */
-      ninmuKikanId: $PropertyDef<'string', 'nullable', 'single'>;
+      koumuinName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NinmuStartAt'
+       *   display name: 'KoumuinRole'
        */
-      ninmuStartAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      koumuinRole: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Shokumu'
+       *   display name: 'OntologyVerificationState'
        */
-      shokumu: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShokumuRomaji'
+       *   display name: 'RepositoryAnchorId'
        */
-      shokumuRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

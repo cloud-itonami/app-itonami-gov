@@ -17,15 +17,17 @@ import type {
 
 export namespace KoumuRegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryActorId'
-    | 'entryPayloadHash'
     | 'entryTimestamp'
     | 'entryType'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +36,12 @@ export namespace KoumuRegistryEntry {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,18 +60,6 @@ export namespace KoumuRegistryEntry {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryActorId'
-     */
-    readonly entryActorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryPayloadHash'
-     */
-    readonly entryPayloadHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +84,24 @@ export namespace KoumuRegistryEntry {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +144,8 @@ export interface KoumuRegistryEntry extends $ObjectTypeDefinition {
     strictProps: KoumuRegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KoumuRegistryEntry';
-    description: 'An immutable audit entry recording a change to the public reference layer.';
-    displayName: 'Registry Entry';
+    description: 'An immutable registry entry recording a governance action (registration, deactivation, assignment) in the public administrative ledger.';
+    displayName: '行政登録記録';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +153,10 @@ export interface KoumuRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       referencedAgencies: $ObjectMetadata.Link<Kikan, true>;
@@ -151,6 +165,12 @@ export interface KoumuRegistryEntry extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,18 +189,6 @@ export interface KoumuRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryActorId'
-       */
-      entryActorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryPayloadHash'
-       */
-      entryPayloadHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +213,24 @@ export interface KoumuRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

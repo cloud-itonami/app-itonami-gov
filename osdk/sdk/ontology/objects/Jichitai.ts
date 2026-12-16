@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KoumuService } from './KoumuService.js';
+import type { KoumuCoverage } from './KoumuCoverage.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,33 @@ import type {
 
 export namespace Jichitai {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'jichitaiLevel'
     | 'jichitaiName'
-    | 'jichitaiNameRomaji'
-    | 'jyuukouKoukokuCode'
-    | 'jyuukouKoukokuCodePrefecture'
+    | 'jichitaiRomaji'
+    | 'ontologyVerificationState'
     | 'populationEstimate'
-    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly services: KoumuService.ObjectSet;
+    readonly applicableCoverage: $SingleLinkAccessor<KoumuCoverage>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +77,33 @@ export namespace Jichitai {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'JichitaiLevel'
+     */
+    readonly jichitaiLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'JichitaiName'
      */
     readonly jichitaiName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JichitaiNameRomaji'
+     *   display name: 'JichitaiRomaji'
      */
-    readonly jichitaiNameRomaji: $PropType['string'] | undefined;
+    readonly jichitaiRomaji: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JyuukouKoukokuCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jyuukouKoukokuCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'JyuukouKoukokuCodePrefecture'
-     */
-    readonly jyuukouKoukokuCodePrefecture: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +113,9 @@ export namespace Jichitai {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface Jichitai extends $ObjectTypeDefinition {
     strictProps: Jichitai.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Jichitai';
-    description: 'A local government entity — municipality, ward, or prefecture — in the public registry.';
-    displayName: 'Municipality';
+    description: 'A registered municipality (jichitai) such as a prefecture, city, town, or village in the public administrative ledger.';
+    displayName: '自治体';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +167,24 @@ export interface Jichitai extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      services: $ObjectMetadata.Link<KoumuService, true>;
+      applicableCoverage: $ObjectMetadata.Link<KoumuCoverage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,27 +218,33 @@ export interface Jichitai extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'JichitaiLevel'
+       */
+      jichitaiLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'JichitaiName'
        */
       jichitaiName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JichitaiNameRomaji'
+       *   display name: 'JichitaiRomaji'
        */
-      jichitaiNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      jichitaiRomaji: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JyuukouKoukokuCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jyuukouKoukokuCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'JyuukouKoukokuCodePrefecture'
-       */
-      jyuukouKoukokuCodePrefecture: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +254,9 @@ export interface Jichitai extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Koumuin } from './Koumuin.js';
 import type { KoumuService } from './KoumuService.js';
 import type { KoumuRegistryEntry } from './KoumuRegistryEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +21,37 @@ import type {
 
 export namespace Kikan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'isicCode'
+    | 'kikanCategory'
     | 'kikanName'
-    | 'kikanNameRomaji'
-    | 'registeredAt'
+    | 'kikanRomaji'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly entry: $SingleLinkAccessor<KoumuRegistryEntry>;
-    readonly officials: Koumuin.ObjectSet;
-    readonly services: KoumuService.ObjectSet;
+    readonly assignedOfficials: Koumuin.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly providedServices: KoumuService.ObjectSet;
+    readonly referencingEntry: $SingleLinkAccessor<KoumuRegistryEntry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +91,9 @@ export namespace Kikan {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'KikanCategory'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly kikanCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +103,27 @@ export namespace Kikan {
     /**
      *   property status: active
      *
-     *   display name: 'KikanNameRomaji'
+     *   display name: 'KikanRomaji'
      */
-    readonly kikanNameRomaji: $PropType['string'] | undefined;
+    readonly kikanRomaji: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,8 +166,8 @@ export interface Kikan extends $ObjectTypeDefinition {
     strictProps: Kikan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Kikan';
-    description: 'A government agency or ministry registered in the public reference layer (e.g. 厚生労働省).';
-    displayName: 'Agency';
+    description: 'A registered government agency (kikan) such as a ministry or bureau, representing the organizational fact of its existence in the public registry.';
+    displayName: '行政機関';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +175,28 @@ export interface Kikan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entry: $ObjectMetadata.Link<KoumuRegistryEntry, false>;
-      officials: $ObjectMetadata.Link<Koumuin, true>;
-      services: $ObjectMetadata.Link<KoumuService, true>;
+      assignedOfficials: $ObjectMetadata.Link<Koumuin, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      providedServices: $ObjectMetadata.Link<KoumuService, true>;
+      referencingEntry: $ObjectMetadata.Link<KoumuRegistryEntry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +236,9 @@ export interface Kikan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'KikanCategory'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      kikanCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +248,27 @@ export interface Kikan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KikanNameRomaji'
+       *   display name: 'KikanRomaji'
        */
-      kikanNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      kikanRomaji: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

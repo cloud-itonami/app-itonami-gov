@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordKoumuRegistryEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -27,18 +33,6 @@ export namespace recordKoumuRegistryEntry {
       displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    entryActorId: {
-      displayName: 'EntryActorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    entryPayloadHash: {
-      displayName: 'EntryPayloadHash';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     entryTimestamp: {
@@ -65,6 +59,24 @@ export namespace recordKoumuRegistryEntry {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,18 +92,16 @@ export namespace recordKoumuRegistryEntry {
   };
 
   /**
-   * Append an immutable audit entry for a registry change.
+   * Appends an immutable registry entry documenting a governance action, with validation digest and execution mode binding.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly entryActorId: ActionParam.PrimitiveType<'string'>;
-
-    readonly entryPayloadHash?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly entryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,6 +111,12 @@ export namespace recordKoumuRegistryEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +125,7 @@ export namespace recordKoumuRegistryEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append an immutable audit entry for a registry change.
+     * Appends an immutable registry entry documenting a governance action, with validation digest and execution mode binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordKoumuRegistryEntry.Params,
@@ -124,28 +140,30 @@ export namespace recordKoumuRegistryEntry {
 }
 
 /**
- * Append an immutable audit entry for a registry change.
+ * Appends an immutable registry entry documenting a governance action, with validation digest and execution mode binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} entryActorId
- * @param {ActionParam.PrimitiveType<"string">} [entryPayloadHash]
  * @param {ActionParam.PrimitiveType<"timestamp">} entryTimestamp
  * @param {ActionParam.PrimitiveType<"string">} entryType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordKoumuRegistryEntry extends ActionDefinition<recordKoumuRegistryEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordKoumuRegistryEntry';
-    description: 'Append an immutable audit entry for a registry change.';
+    description: 'Appends an immutable registry entry documenting a governance action, with validation digest and execution mode binding.';
     displayName: 'Record Registry Entry';
     modifiedEntities: {
       KoumuRegistryEntry: {

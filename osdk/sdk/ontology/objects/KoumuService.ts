@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Kikan } from './Kikan.js';
-import type { Jichitai } from './Jichitai.js';
 import type { KoumuCoverage } from './KoumuCoverage.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,26 +18,33 @@ import type {
 
 export namespace KoumuService {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnlineAvailable'
-    | 'processingDaysEstimate'
+    | 'isPubliclyAccessible'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serviceCategory'
     | 'serviceCode'
-    | 'serviceDescription'
+    | 'serviceName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agency: $SingleLinkAccessor<Kikan>;
     readonly coverageRecords: KoumuCoverage.ObjectSet;
-    readonly municipality: $SingleLinkAccessor<Jichitai>;
+    readonly providingAgency: $SingleLinkAccessor<Kikan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +78,21 @@ export namespace KoumuService {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnlineAvailable'
+     *   display name: 'IsPubliclyAccessible'
      */
-    readonly isOnlineAvailable: $PropType['boolean'] | undefined;
+    readonly isPubliclyAccessible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingDaysEstimate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processingDaysEstimate: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +108,9 @@ export namespace KoumuService {
     /**
      *   property status: active
      *
-     *   display name: 'ServiceDescription'
+     *   display name: 'ServiceName'
      */
-    readonly serviceDescription: $PropType['string'] | undefined;
+    readonly serviceName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,8 +153,8 @@ export interface KoumuService extends $ObjectTypeDefinition {
     strictProps: KoumuService.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KoumuService';
-    description: 'A public administrative service offered by an agency or municipality.';
-    displayName: 'Public Service';
+    description: 'An administrative service (koumu service) provided by a government agency, describing the scope and type of public service offered.';
+    displayName: '行政サービス';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +162,25 @@ export interface KoumuService extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agency: $ObjectMetadata.Link<Kikan, false>;
       coverageRecords: $ObjectMetadata.Link<KoumuCoverage, true>;
-      municipality: $ObjectMetadata.Link<Jichitai, false>;
+      providingAgency: $ObjectMetadata.Link<Kikan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +214,21 @@ export interface KoumuService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnlineAvailable'
+       *   display name: 'IsPubliclyAccessible'
        */
-      isOnlineAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPubliclyAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingDaysEstimate'
+       *   display name: 'OntologyVerificationState'
        */
-      processingDaysEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +244,9 @@ export interface KoumuService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ServiceDescription'
+       *   display name: 'ServiceName'
        */
-      serviceDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      serviceName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
