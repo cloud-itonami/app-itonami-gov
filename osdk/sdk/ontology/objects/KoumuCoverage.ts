@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KoumuService } from './KoumuService.js';
+import type { Jichitai } from './Jichitai.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,47 +18,45 @@ import type {
 
 export namespace KoumuCoverage {
   export type PropertyKeys =
-    | 'coverageEndAt'
-    | 'coverageNotes'
-    | 'coverageStartAt'
-    | 'coverageStatus'
+    | 'canonicalTargetId'
+    | 'coverageRate'
+    | 'coverageScope'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isVerified'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly service: $SingleLinkAccessor<KoumuService>;
+    readonly coveredMunicipalities: Jichitai.ObjectSet;
+    readonly coveredService: $SingleLinkAccessor<KoumuService>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageEndAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageEndAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageNotes'
+     *   display name: 'CoverageRate'
      */
-    readonly coverageNotes: $PropType['string'] | undefined;
+    readonly coverageRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageStartAt'
+     *   display name: 'CoverageScope'
      */
-    readonly coverageStartAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageStatus'
-     */
-    readonly coverageStatus: $PropType['string'] | undefined;
+    readonly coverageScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +87,30 @@ export namespace KoumuCoverage {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +153,8 @@ export interface KoumuCoverage extends $ObjectTypeDefinition {
     strictProps: KoumuCoverage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KoumuCoverage';
-    description: 'A record mapping which agency or municipality provides a specific public service.';
-    displayName: 'Service Coverage Record';
+    description: 'A coverage record mapping which administrative services are available in which municipalities, tracking geographic service reach.';
+    displayName: '行政サービスカバレッジ';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +162,14 @@ export interface KoumuCoverage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      service: $ObjectMetadata.Link<KoumuService, false>;
+      coveredMunicipalities: $ObjectMetadata.Link<Jichitai, true>;
+      coveredService: $ObjectMetadata.Link<KoumuService, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,27 +178,21 @@ export interface KoumuCoverage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageEndAt'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageEndAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageNotes'
+       *   display name: 'CoverageRate'
        */
-      coverageNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      coverageRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageStartAt'
+       *   display name: 'CoverageScope'
        */
-      coverageStartAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageStatus'
-       */
-      coverageStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      coverageScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +223,30 @@ export interface KoumuCoverage extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

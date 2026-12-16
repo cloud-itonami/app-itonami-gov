@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-gov under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objKikan = defineObject({
   apiName: "Kikan",
-  displayName: "Agency",
-  pluralDisplayName: "Agencys",
-  description: "A government agency or ministry registered in the public reference layer (e.g. 厚生労働省).",
+  displayName: "行政機関",
+  pluralDisplayName: "行政機関s",
+  description: "A registered government agency (kikan) such as a ministry or bureau, representing the organizational fact of its existence in the public registry.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     kikanName: str(),
-    kikanNameRomaji: str(),
-    isicCode: str(),
-    registeredAt: ts(),
+    kikanRomaji: str(),
+    kikanCategory: str(),
+    registrationDate: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,23 +153,25 @@ export const objKikan = defineObject({
 
 export const objKoumuin = defineObject({
   apiName: "Koumuin",
-  displayName: "Official",
-  pluralDisplayName: "Officials",
-  description: "A public official or civil servant associated with a government agency.",
+  displayName: "公務員",
+  pluralDisplayName: "公務員s",
+  description: "A public official (koumuin) assigned to a government agency, representing the organizational fact of personnel assignment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    shokumu: str(),
-    shokumuRomaji: str(),
-    ninmuKikanId: str(),
-    ninmuStartAt: ts(),
-    ninmuEndAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    koumuinName: str(),
+    koumuinRole: str(),
+    appointmentDate: ts(),
+    isServing: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,24 +179,26 @@ export const objKoumuin = defineObject({
 
 export const objJichitai = defineObject({
   apiName: "Jichitai",
-  displayName: "Municipality",
-  pluralDisplayName: "Municipalitys",
-  description: "A local government entity — municipality, ward, or prefecture — in the public registry.",
+  displayName: "自治体",
+  pluralDisplayName: "自治体s",
+  description: "A registered municipality (jichitai) such as a prefecture, city, town, or village in the public administrative ledger.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     jichitaiName: str(),
-    jichitaiNameRomaji: str(),
-    jyuukouKoukokuCode: str(),
-    jyuukouKoukokuCodePrefecture: str(),
+    jichitaiRomaji: str(),
+    jichitaiLevel: str(),
     populationEstimate: int(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,23 +206,25 @@ export const objJichitai = defineObject({
 
 export const objKoumuService = defineObject({
   apiName: "KoumuService",
-  displayName: "Public Service",
-  pluralDisplayName: "Public Services",
-  description: "A public administrative service offered by an agency or municipality.",
+  displayName: "行政サービス",
+  pluralDisplayName: "行政サービスs",
+  description: "An administrative service (koumu service) provided by a government agency, describing the scope and type of public service offered.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     serviceCode: str(),
-    serviceDescription: str(),
+    serviceName: str(),
     serviceCategory: str(),
-    processingDaysEstimate: int(),
-    isOnlineAvailable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPubliclyAccessible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,22 +232,25 @@ export const objKoumuService = defineObject({
 
 export const objKoumuCoverage = defineObject({
   apiName: "KoumuCoverage",
-  displayName: "Service Coverage Record",
-  pluralDisplayName: "Service Coverage Records",
-  description: "A record mapping which agency or municipality provides a specific public service.",
+  displayName: "行政サービスカバレッジ",
+  pluralDisplayName: "行政サービスカバレッジs",
+  description: "A coverage record mapping which administrative services are available in which municipalities, tracking geographic service reach.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    coverageStatus: str(),
-    coverageStartAt: ts(),
-    coverageEndAt: ts(),
-    coverageNotes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    coverageScope: str(),
+    coverageRate: dbl(),
+    lastUpdated: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,9 +258,9 @@ export const objKoumuCoverage = defineObject({
 
 export const objKoumuRegistryEntry = defineObject({
   apiName: "KoumuRegistryEntry",
-  displayName: "Registry Entry",
-  pluralDisplayName: "Registry Entrys",
-  description: "An immutable audit entry recording a change to the public reference layer.",
+  displayName: "行政登録記録",
+  pluralDisplayName: "行政登録記録s",
+  description: "An immutable registry entry recording a governance action (registration, deactivation, assignment) in the public administrative ledger.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -212,12 +268,14 @@ export const objKoumuRegistryEntry = defineObject({
     entityId: str(),
     entryType: str(),
     entryTimestamp: ts(),
-    entryActorId: str(),
-    entryPayloadHash: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -228,18 +286,18 @@ export const linkKikanHasKoumuin = defineLink({
   one: {
     object: objKikan,
     metadata: {
-      apiName: "officials",
-      displayName: "officials",
-      pluralDisplayName: "officials",
+      apiName: "assignedOfficials",
+      displayName: "assignedOfficials",
+      pluralDisplayName: "assignedOfficials",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKoumuin,
     metadata: {
-      apiName: "agency",
-      displayName: "agency",
-      pluralDisplayName: "agency",
+      apiName: "parentAgency",
+      displayName: "parentAgency",
+      pluralDisplayName: "parentAgency",
       visibility: "NORMAL",
     },
   },
@@ -251,49 +309,26 @@ export const linkKikanProvidesKoumuService = defineLink({
   one: {
     object: objKikan,
     metadata: {
-      apiName: "services",
-      displayName: "services",
-      pluralDisplayName: "services",
+      apiName: "providedServices",
+      displayName: "providedServices",
+      pluralDisplayName: "providedServices",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKoumuService,
     metadata: {
-      apiName: "agency",
-      displayName: "agency",
-      pluralDisplayName: "agency",
+      apiName: "providingAgency",
+      displayName: "providingAgency",
+      pluralDisplayName: "providingAgency",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkJichitaiProvidesKoumuService = defineLink({
-  apiName: "jichitaiProvidesKoumuService",
-  one: {
-    object: objJichitai,
-    metadata: {
-      apiName: "services",
-      displayName: "services",
-      pluralDisplayName: "services",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKoumuService,
-    metadata: {
-      apiName: "municipality",
-      displayName: "municipality",
-      pluralDisplayName: "municipality",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkKoumuServiceHasCoverage = defineLink({
-  apiName: "koumuServiceHasCoverage",
+export const linkKoumuServiceCoveredByKoumuCoverage = defineLink({
+  apiName: "koumuServiceCoveredByKoumuCoverage",
   one: {
     object: objKoumuService,
     metadata: {
@@ -306,9 +341,32 @@ export const linkKoumuServiceHasCoverage = defineLink({
   toMany: {
     object: objKoumuCoverage,
     metadata: {
-      apiName: "service",
-      displayName: "service",
-      pluralDisplayName: "service",
+      apiName: "coveredService",
+      displayName: "coveredService",
+      pluralDisplayName: "coveredService",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkKoumuCoverageAppliesToJichitai = defineLink({
+  apiName: "koumuCoverageAppliesToJichitai",
+  one: {
+    object: objKoumuCoverage,
+    metadata: {
+      apiName: "coveredMunicipalities",
+      displayName: "coveredMunicipalities",
+      pluralDisplayName: "coveredMunicipalities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJichitai,
+    metadata: {
+      apiName: "applicableCoverage",
+      displayName: "applicableCoverage",
+      pluralDisplayName: "applicableCoverage",
       visibility: "NORMAL",
     },
   },
@@ -329,26 +387,72 @@ export const linkKoumuRegistryEntryReferencesKikan = defineLink({
   toMany: {
     object: objKikan,
     metadata: {
-      apiName: "entry",
-      displayName: "entry",
-      pluralDisplayName: "entry",
+      apiName: "referencingEntry",
+      displayName: "referencingEntry",
+      pluralDisplayName: "referencingEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "govPublicRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "govPublicRegistryGovernedRecords",
+      displayName: "govPublicRegistryGovernedRecords",
+      pluralDisplayName: "govPublicRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKikan,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "govPublicRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "govPublicRegistryDomainItems",
+      displayName: "govPublicRegistryDomainItems",
+      pluralDisplayName: "govPublicRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKikan,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterKikan = defineCreateObjectAction({
   objectType: objKikan,
   apiName: "register-kikan",
   displayName: "Register Agency",
-  description: "Register a new government agency in the public reference layer.",
+  description: "Registers a new government agency in the public administrative ledger, creating a Kikan object with initial properties and a corresponding KoumuRegistryEntry.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     kikanName: reqStr(),
-    kikanNameRomaji: reqStr(),
-    isicCode: reqStr(),
+    kikanRomaji: reqStr(),
+    kikanCategory: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,32 +465,13 @@ export const actionAssignKoumuinToKikan = defineCreateObjectAction({
   objectType: objKoumuin,
   apiName: "assign-koumuin-to-kikan",
   displayName: "Assign Official to Agency",
-  description: "Link a public official to their governing agency.",
+  description: "Assigns a public official to a government agency by creating the kikanHasKoumuin link and recording the assignment in the registry.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shokumu: reqStr(),
-    shokumuRomaji: reqStr(),
-    ninmuKikanId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateKoumuServiceCoverage = defineCreateObjectAction({
-  objectType: objKoumuCoverage,
-  apiName: "update-koumu-service-coverage",
-  displayName: "Update Service Coverage",
-  description: "Update the coverage status or scope of a public service.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    coverageStatus: reqStr(),
-    coverageStartAt: reqTs(),
-    coverageEndAt: reqTs(),
+    koumuinName: reqStr(),
+    koumuinRole: reqStr(),
+    appointmentDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +484,13 @@ export const actionDeactivateJichitai = defineCreateObjectAction({
   objectType: objJichitai,
   apiName: "deactivate-jichitai",
   displayName: "Deactivate Municipality",
-  description: "Mark a municipality record as inactive in the registry.",
+  description: "Marks a municipality as inactive in the public registry, setting isActive to false and recording the deactivation event.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     jichitaiName: reqStr(),
-    jichitaiNameRomaji: reqStr(),
-    jyuukouKoukokuCode: reqStr(),
+    jichitaiRomaji: reqStr(),
+    jichitaiLevel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +503,32 @@ export const actionRecordKoumuRegistryEntry = defineCreateObjectAction({
   objectType: objKoumuRegistryEntry,
   apiName: "record-koumu-registry-entry",
   displayName: "Record Registry Entry",
-  description: "Append an immutable audit entry for a registry change.",
+  description: "Appends an immutable registry entry documenting a governance action, with validation digest and execution mode binding.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     entryType: reqStr(),
     entryTimestamp: reqTs(),
-    entryActorId: reqStr(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateKoumuServiceCoverage = defineCreateObjectAction({
+  objectType: objKoumuCoverage,
+  apiName: "update-koumu-service-coverage",
+  displayName: "Update Service Coverage",
+  description: "Updates the coverage rate and verification status for an administrative service's geographic reach across municipalities.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    coverageScope: reqStr(),
+    coverageRate: reqDbl(),
+    lastUpdated: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

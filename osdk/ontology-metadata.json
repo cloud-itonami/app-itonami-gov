@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-koumuin-to-kikan": {
       "apiName": "assign-koumuin-to-kikan",
-      "description": "Link a public official to their governing agency.",
+      "description": "Assigns a public official to a government agency by creating the kikanHasKoumuin link and recording the assignment in the registry.",
       "displayName": "Assign Official to Agency",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "appointmentDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AppointmentDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,49 +118,49 @@
             }
           }
         },
-        "ninmuEndAt": {
+        "isServing": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "NinmuEndAt",
+          "displayName": "IsServing",
           "required": false,
           "typeClasses": []
         },
-        "ninmuKikanId": {
+        "koumuinName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NinmuKikanId",
+          "displayName": "KoumuinName",
           "required": true,
           "typeClasses": []
         },
-        "ninmuStartAt": {
+        "koumuinRole": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "NinmuStartAt",
+          "displayName": "KoumuinRole",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shokumu": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Shokumu",
-          "required": true,
-          "typeClasses": []
-        },
-        "shokumuRomaji": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShokumuRomaji",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "deactivate-jichitai": {
       "apiName": "deactivate-jichitai",
-      "description": "Mark a municipality record as inactive in the registry.",
+      "description": "Marks a municipality as inactive in the public registry, setting isActive to false and recording the deactivation event.",
       "displayName": "Deactivate Municipality",
       "operations": [
         {
@@ -178,340 +196,15 @@
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "jichitaiName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JichitaiName",
-          "required": true,
-          "typeClasses": []
-        },
-        "jichitaiNameRomaji": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JichitaiNameRomaji",
-          "required": true,
-          "typeClasses": []
-        },
-        "jyuukouKoukokuCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JyuukouKoukokuCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "jyuukouKoukokuCodePrefecture": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JyuukouKoukokuCodePrefecture",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "populationEstimate": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PopulationEstimate",
-          "required": false,
-          "typeClasses": []
-        },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.deactivate-jichitai",
-      "status": "ACTIVE"
-    },
-    "record-koumu-registry-entry": {
-      "apiName": "record-koumu-registry-entry",
-      "description": "Append an immutable audit entry for a registry change.",
-      "displayName": "Record Registry Entry",
-      "operations": [
-        {
-          "objectTypeApiName": "KoumuRegistryEntry",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryActorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryActorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryPayloadHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryPayloadHash",
-          "required": false,
-          "typeClasses": []
-        },
-        "entryTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EntryTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryType",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-koumu-registry-entry",
-      "status": "ACTIVE"
-    },
-    "register-kikan": {
-      "apiName": "register-kikan",
-      "description": "Register a new government agency in the public reference layer.",
-      "displayName": "Register Agency",
-      "operations": [
-        {
-          "objectTypeApiName": "Kikan",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,12 +303,382 @@
           "required": false,
           "typeClasses": []
         },
-        "isicCode": {
+        "jichitaiLevel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicCode",
+          "displayName": "JichitaiLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "jichitaiName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JichitaiName",
+          "required": true,
+          "typeClasses": []
+        },
+        "jichitaiRomaji": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JichitaiRomaji",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "populationEstimate": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PopulationEstimate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deactivate-jichitai",
+      "status": "ACTIVE"
+    },
+    "record-koumu-registry-entry": {
+      "apiName": "record-koumu-registry-entry",
+      "description": "Appends an immutable registry entry documenting a governance action, with validation digest and execution mode binding.",
+      "displayName": "Record Registry Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "KoumuRegistryEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entryTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EntryTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "entryType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntryType",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-koumu-registry-entry",
+      "status": "ACTIVE"
+    },
+    "register-kikan": {
+      "apiName": "register-kikan",
+      "description": "Registers a new government agency in the public administrative ledger, creating a Kikan object with initial properties and a corresponding KoumuRegistryEntry.",
+      "displayName": "Register Agency",
+      "operations": [
+        {
+          "objectTypeApiName": "Kikan",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "kikanCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KikanCategory",
           "required": true,
           "typeClasses": []
         },
@@ -628,21 +691,39 @@
           "required": true,
           "typeClasses": []
         },
-        "kikanNameRomaji": {
+        "kikanRomaji": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KikanNameRomaji",
+          "displayName": "KikanRomaji",
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "RegistrationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +751,7 @@
     },
     "update-koumu-service-coverage": {
       "apiName": "update-koumu-service-coverage",
-      "description": "Update the coverage status or scope of a public service.",
+      "description": "Updates the coverage rate and verification status for an administrative service's geographic reach across municipalities.",
       "displayName": "Update Service Coverage",
       "operations": [
         {
@@ -679,39 +760,30 @@
         }
       ],
       "parameters": {
-        "coverageEndAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CoverageEndAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "coverageNotes": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CoverageNotes",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "coverageStartAt": {
+        "coverageRate": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CoverageStartAt",
+          "displayName": "CoverageRate",
           "required": true,
           "typeClasses": []
         },
-        "coverageStatus": {
+        "coverageScope": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CoverageStatus",
+          "displayName": "CoverageScope",
           "required": true,
           "typeClasses": []
         },
@@ -804,6 +876,42 @@
             }
           }
         },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -829,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-gov under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Jichitai": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1048,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "services",
-          "cardinality": "MANY",
-          "displayName": "services",
-          "linkTypeRid": "ri.Jichitai.jichitai-provides-koumu-service.KoumuService",
-          "objectTypeApiName": "KoumuService",
+          "apiName": "applicableCoverage",
+          "cardinality": "ONE",
+          "displayName": "applicableCoverage",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoumuCoverage.koumu-coverage-applies-to-jichitai.Jichitai",
+          "objectTypeApiName": "KoumuCoverage",
           "status": "ACTIVE"
         }
       ],
@@ -960,8 +1061,8 @@
         "aliases": [],
         "apiName": "Jichitai",
         "datasources": [],
-        "description": "A local government entity — municipality, ward, or prefecture — in the public registry.",
-        "displayName": "Municipality",
+        "description": "A registered municipality (jichitai) such as a prefecture, city, town, or village in the public administrative ledger.",
+        "displayName": "自治体",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -970,6 +1071,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Jichitai.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1030,6 +1143,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.Jichitai.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jichitaiLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JichitaiLevel",
+            "rid": "ri.Jichitai.jichitaiLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "jichitaiName": {
             "dataType": {
               "type": "string"
@@ -1042,36 +1179,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jichitaiNameRomaji": {
+          "jichitaiRomaji": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JichitaiNameRomaji",
-            "rid": "ri.Jichitai.jichitaiNameRomaji",
+            "displayName": "JichitaiRomaji",
+            "rid": "ri.Jichitai.jichitaiRomaji",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jyuukouKoukokuCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JyuukouKoukokuCode",
-            "rid": "ri.Jichitai.jyuukouKoukokuCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "jyuukouKoukokuCodePrefecture": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "JyuukouKoukokuCodePrefecture",
-            "rid": "ri.Jichitai.jyuukouKoukokuCodePrefecture",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Jichitai.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1090,12 +1215,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.Jichitai.registeredAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Jichitai.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1136,7 +1261,7 @@
     "Kikan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1145,28 +1270,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "officials",
+          "apiName": "assignedOfficials",
           "cardinality": "MANY",
-          "displayName": "officials",
+          "displayName": "assignedOfficials",
           "linkTypeRid": "ri.Kikan.kikan-has-koumuin.Koumuin",
           "objectTypeApiName": "Koumuin",
           "status": "ACTIVE"
         },
         {
-          "apiName": "services",
+          "apiName": "providedServices",
           "cardinality": "MANY",
-          "displayName": "services",
+          "displayName": "providedServices",
           "linkTypeRid": "ri.Kikan.kikan-provides-koumu-service.KoumuService",
           "objectTypeApiName": "KoumuService",
           "status": "ACTIVE"
         },
         {
-          "apiName": "entry",
+          "apiName": "referencingEntry",
           "cardinality": "ONE",
-          "displayName": "entry",
+          "displayName": "referencingEntry",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KoumuRegistryEntry.koumu-registry-entry-references-kikan.Kikan",
           "objectTypeApiName": "KoumuRegistryEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gov-public-registry-to-repository-anchor.Kikan",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gov-public-registry-to-canonical-parent.Kikan",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1174,8 +1317,8 @@
         "aliases": [],
         "apiName": "Kikan",
         "datasources": [],
-        "description": "A government agency or ministry registered in the public reference layer (e.g. 厚生労働省).",
-        "displayName": "Agency",
+        "description": "A registered government agency (kikan) such as a ministry or bureau, representing the organizational fact of its existence in the public registry.",
+        "displayName": "行政機関",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1184,6 +1327,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Kikan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1256,12 +1411,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicCode": {
+          "kikanCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.Kikan.isicCode",
+            "displayName": "KikanCategory",
+            "rid": "ri.Kikan.kikanCategory",
             "status": {
               "type": "active"
             },
@@ -1280,24 +1435,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kikanNameRomaji": {
+          "kikanRomaji": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KikanNameRomaji",
-            "rid": "ri.Kikan.kikanNameRomaji",
+            "displayName": "KikanRomaji",
+            "rid": "ri.Kikan.kikanRomaji",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Kikan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.Kikan.registeredAt",
+            "displayName": "RegistrationDate",
+            "rid": "ri.Kikan.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Kikan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1338,7 +1517,7 @@
     "KoumuCoverage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1347,12 +1526,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "service",
+          "apiName": "coveredService",
           "cardinality": "ONE",
-          "displayName": "service",
+          "displayName": "coveredService",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KoumuService.koumu-service-has-coverage.KoumuCoverage",
+          "linkTypeRid": "ri.KoumuService.koumu-service-covered-by-koumu-coverage.KoumuCoverage",
           "objectTypeApiName": "KoumuService",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredMunicipalities",
+          "cardinality": "MANY",
+          "displayName": "coveredMunicipalities",
+          "linkTypeRid": "ri.KoumuCoverage.koumu-coverage-applies-to-jichitai.Jichitai",
+          "objectTypeApiName": "Jichitai",
           "status": "ACTIVE"
         }
       ],
@@ -1360,8 +1547,8 @@
         "aliases": [],
         "apiName": "KoumuCoverage",
         "datasources": [],
-        "description": "A record mapping which agency or municipality provides a specific public service.",
-        "displayName": "Service Coverage Record",
+        "description": "A coverage record mapping which administrative services are available in which municipalities, tracking geographic service reach.",
+        "displayName": "行政サービスカバレッジ",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1370,48 +1557,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coverageEndAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CoverageEndAt",
-            "rid": "ri.KoumuCoverage.coverageEndAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "coverageNotes": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoverageNotes",
-            "rid": "ri.KoumuCoverage.coverageNotes",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoumuCoverage.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageStartAt": {
+          "coverageRate": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "CoverageStartAt",
-            "rid": "ri.KoumuCoverage.coverageStartAt",
+            "displayName": "CoverageRate",
+            "rid": "ri.KoumuCoverage.coverageRate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageStatus": {
+          "coverageScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoverageStatus",
-            "rid": "ri.KoumuCoverage.coverageStatus",
+            "displayName": "CoverageScope",
+            "rid": "ri.KoumuCoverage.coverageScope",
             "status": {
               "type": "active"
             },
@@ -1478,6 +1653,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.KoumuCoverage.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.KoumuCoverage.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoumuCoverage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoumuCoverage.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1512,7 +1735,7 @@
     "KoumuRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1533,8 +1756,8 @@
         "aliases": [],
         "apiName": "KoumuRegistryEntry",
         "datasources": [],
-        "description": "An immutable audit entry recording a change to the public reference layer.",
-        "displayName": "Registry Entry",
+        "description": "An immutable registry entry recording a governance action (registration, deactivation, assignment) in the public administrative ledger.",
+        "displayName": "行政登録記録",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1543,6 +1766,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoumuRegistryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1573,30 +1808,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.KoumuRegistryEntry.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryActorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryActorId",
-            "rid": "ri.KoumuRegistryEntry.entryActorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryPayloadHash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryPayloadHash",
-            "rid": "ri.KoumuRegistryEntry.entryPayloadHash",
             "status": {
               "type": "active"
             },
@@ -1651,6 +1862,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoumuRegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoumuRegistryEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.KoumuRegistryEntry.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1685,7 +1932,7 @@
     "KoumuService": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1694,28 +1941,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "agency",
+          "apiName": "providingAgency",
           "cardinality": "ONE",
-          "displayName": "agency",
+          "displayName": "providingAgency",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Kikan.kikan-provides-koumu-service.KoumuService",
           "objectTypeApiName": "Kikan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "municipality",
-          "cardinality": "ONE",
-          "displayName": "municipality",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Jichitai.jichitai-provides-koumu-service.KoumuService",
-          "objectTypeApiName": "Jichitai",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "coverageRecords",
           "cardinality": "MANY",
           "displayName": "coverageRecords",
-          "linkTypeRid": "ri.KoumuService.koumu-service-has-coverage.KoumuCoverage",
+          "linkTypeRid": "ri.KoumuService.koumu-service-covered-by-koumu-coverage.KoumuCoverage",
           "objectTypeApiName": "KoumuCoverage",
           "status": "ACTIVE"
         }
@@ -1724,8 +1962,8 @@
         "aliases": [],
         "apiName": "KoumuService",
         "datasources": [],
-        "description": "A public administrative service offered by an agency or municipality.",
-        "displayName": "Public Service",
+        "description": "An administrative service (koumu service) provided by a government agency, describing the scope and type of public service offered.",
+        "displayName": "行政サービス",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1734,6 +1972,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoumuService.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1794,24 +2044,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnlineAvailable": {
+          "isPubliclyAccessible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOnlineAvailable",
-            "rid": "ri.KoumuService.isOnlineAvailable",
+            "displayName": "IsPubliclyAccessible",
+            "rid": "ri.KoumuService.isPubliclyAccessible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processingDaysEstimate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ProcessingDaysEstimate",
-            "rid": "ri.KoumuService.processingDaysEstimate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoumuService.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoumuService.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1842,12 +2104,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serviceDescription": {
+          "serviceName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceDescription",
-            "rid": "ri.KoumuService.serviceDescription",
+            "displayName": "ServiceName",
+            "rid": "ri.KoumuService.serviceName",
             "status": {
               "type": "active"
             },
@@ -1888,7 +2150,7 @@
     "Koumuin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1897,9 +2159,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "agency",
+          "apiName": "parentAgency",
           "cardinality": "ONE",
-          "displayName": "agency",
+          "displayName": "parentAgency",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Kikan.kikan-has-koumuin.Koumuin",
           "objectTypeApiName": "Kikan",
@@ -1910,8 +2172,8 @@
         "aliases": [],
         "apiName": "Koumuin",
         "datasources": [],
-        "description": "A public official or civil servant associated with a government agency.",
-        "displayName": "Official",
+        "description": "A public official (koumuin) assigned to a government agency, representing the organizational fact of personnel assignment.",
+        "displayName": "公務員",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1920,6 +2182,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "appointmentDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AppointmentDate",
+            "rid": "ri.Koumuin.appointmentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Koumuin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1980,60 +2266,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ninmuEndAt": {
+          "isServing": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "NinmuEndAt",
-            "rid": "ri.Koumuin.ninmuEndAt",
+            "displayName": "IsServing",
+            "rid": "ri.Koumuin.isServing",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ninmuKikanId": {
+          "koumuinName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NinmuKikanId",
-            "rid": "ri.Koumuin.ninmuKikanId",
+            "displayName": "KoumuinName",
+            "rid": "ri.Koumuin.koumuinName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ninmuStartAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "NinmuStartAt",
-            "rid": "ri.Koumuin.ninmuStartAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shokumu": {
+          "koumuinRole": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Shokumu",
-            "rid": "ri.Koumuin.shokumu",
+            "displayName": "KoumuinRole",
+            "rid": "ri.Koumuin.koumuinRole",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shokumuRomaji": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShokumuRomaji",
-            "rid": "ri.Koumuin.shokumuRomaji",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Koumuin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Koumuin.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2356,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "govPublicRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "govPublicRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gov-public-registry-to-repository-anchor.Kikan",
+          "objectTypeApiName": "Kikan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "govPublicRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "govPublicRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gov-public-registry-to-canonical-parent.Kikan",
+          "objectTypeApiName": "Kikan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGov",
-    "description": "Ontology for registering and querying public administrative entities — agencies, officials, and municipalities — as AT PDS records without any citizen-level PII.",
-    "displayName": "Government Public Reference Layer",
+    "description": "Ontology for the public reference layer of Japanese government agencies, officials, municipalities, and administrative service coverage — a non-PII registry of organizational facts.",
+    "displayName": "Public Agency Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gov-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
